@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\newcommand{\micron}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\ppm}{\ensuremath{\mathrm{ppm}}}
+\title{Multi-epoch JWST/NIRSpec transmission spectroscopy of TOI-270 c and d: independent reductions and limits on molecular identifiability}
+\author{Carlos Troncoso}
+% Author: verify affiliation, ORCID, email, and responsibility for all results before deposition.
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{tables/abstract.tex}
+\end{abstract}
+\noindent\textbf{Keywords:} exoplanet atmospheres; sub-Neptunes; transmission spectroscopy; JWST; covariance; molecular identifiability.
+
+\section{Introduction}
+TOI-270 is a nearby M dwarf with a transiting super-Earth and two sub-Neptunes \citep{gunther2019}. Planet d, with a radius of approximately $2.13R_\oplus$ and a mass of approximately $4.78M_\oplus$, is a temperate sub-Neptune for which the atmosphere may provide information about volatile inventories and interior structure. HST and JWST spectroscopy has yielded evidence for methane and carbon dioxide, while water, carbon monoxide and trace absorbers are less well constrained \citep{mikal2023,holmberg2024,benneke2024,constantinou2026}. \citet{felix2025} examine competing interpretations of the 4--5~\micron{} region, and \citet{holmberg2026} extend the molecular search with mid-infrared data. A subsequent comparative MIRI study likewise found candidate trace absorbers with degenerate spectral features \citep{binet2026}; it concerns the MIRI visit rather than the additional NIRSpec sequence analysed here. Atmospheric composition need not uniquely distinguish a water-rich mixed envelope, an H$_2$-rich atmosphere above a water reservoir, or a magma-interacting envelope \citep{yang2024,nixon2025,rigby2025}.
+
+A separate transit provides a test of the recurrence of spectral structure and of the predictive value of molecular templates inferred from an earlier epoch. JWST GO 4098 contains two G395H transit visits of TOI-270. \citet[Section 2]{felix2025} note that the second visit was not included because its results had not been officially published. Observation 16 (29 August 2024) is publicly accessible, with nearly simultaneous transits of c and d; the previous simultaneous b and d transit has been studied by \citet{coulombe2025}. Prior HST/WFC3 spectroscopy of c is already available \citep{edwards2023}: the reported substantial depth variation between visits cautions against combining absolute depths without accounting for visit-dependent offsets and stellar effects. \citet{deb2026} subsequently retrieved the HST spectrum of c, reporting tentative water and partial clouds. The contribution concerning c here is the complementary JWST spectral coverage and the simultaneous-transit covariance, not its first transmission spectrum. We ask whether (i) two separate raw-ramp reduction implementations recover consistent spectral contrasts in d, (ii) simultaneous fits quantify the covariance between c and d, and (iii) the latter epoch distinguishes CO from CS$_2$ under contrasting atmospheric assumptions. Our contribution is an explicitly cross-reduction, out-of-epoch diagnostic; we do not claim priority over analyses in progress or prove the absence of other work using the same observation.
+
+\section{Observations and provenance}
+\subsection{Time-series dataset}
+The 2024 primary dataset comprises four original \texttt{uncal} FITS files from GO 4098, observation 16, visit 1 (MAST obsid 233647508), with two segments per detector (903 and 860 integrations; 1763 per detector). The science integration midpoints span 5.308~h with cadence 10.845~s. Configuration: NIRSpec G395H/F290LP, SUB2048, NRSRAPID, 11 groups per integration. The four corresponding archived \texttt{x1dints} products were generated with JWST version 3.0.0, CRDS context \texttt{jwst\_1584.pmap}. The original and derived product manifests record exact filenames, sizes and SHA-256 digests; 29 calibration and parameter reference files required for the selected time-series configurations were independently checked against CRDS SHA-1 metadata. Two detector-flat files are not required because the independent configurations skip flat-field correction; no flux-calibrated stellar spectra are inferred. The original integration-table times (MJD equivalent of BJD$_{\rm TDB}$) match the extracted product times to within $10^{-7}$~d in each detector. Detector-specific timestamps are retained, including the small inter-detector timing offset.
+
+\begin{table}[ht]
+\centering
+\caption{Data used in the analysis. The 2023 published spectrum is used for template training; its archived time series is re-fitted as an additional methodological control. HST and NIRISS are used only for atmospheric background training.}
+\begin{tabular}{lll}\toprule
+Epoch & Program/observation & Role\\\midrule
+2023 Oct 4 & GO 4098 / 17, NIRSpec & Published d and archive control\\
+2024 Feb 6 & GO 4098 / 15, NIRISS & Background training\\
+2024 Aug 29 & GO 4098 / 16, NIRSpec & Independent raw reductions of c and d\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent detector-to-spectrum reductions}\label{sec:reduce}
+We use two independent open-source reduction implementations, exoTEDRF v2.5.0 \citep{radica2024} with JWST v3.0.0 and Eureka! v1.4 \citep{bell2022} with JWST v2.0.1. Both use CRDS v14.2.0 and the same fixed CRDS context. These are independent software reductions of the same photons, not independent observations, and share JWST reference calibrations; differences therefore assess sensitivity to implementation, not the full systematic uncertainty. All 1763 integrations per detector are carried through each Stage 1--3 reduction. For memory management the two original FITS segments are divided into ten contiguous blocks of at most 181 integrations; the original integration numbers, pixel values, group records and integration times are preserved (verified when writing each block). No synthetic data or missing integrations are inserted. The configurations, original-file manifest and logs accompany the analysis.
+
+\paragraph{exoTEDRF.} Stage 1 uses DQ initialization, superbias, dark subtraction, group-level 1/f correction, linearity, up-ramp and temporal jump detection, ramp fitting and gain scaling. Stage 2 uses wavelength assignment (WCS), residual 1/f correction, bad-pixel handling and a global deep-stack reference; flat field, background step and PCA mode removal are skipped in this configuration. The deep frame uses the first 700 and last 180 integrations, selected as outside both transits using the archive-derived transit geometry. The reference-frame selection is independently checked against the fitted contact times from the verified integration timestamps (Appendix~\ref{app:checks}). Stage 3 uses optimal extraction with an extraction width of 10 pixels and iterative outlier clipping. The native-resolution flux arrays and timestamps are retained.
+
+\paragraph{Eureka!.} Stage 1 applies detector saturation, superbias, reference pixel, linearity, dark current, jump rejection (threshold 15), ramp and gain steps, together with trace-masked, column-by-column group-level background subtraction (constant fit, median-based rejection). Stage 2 assigns wavelengths and skips wave correction, flat field, photometric calibration and the standard 1D extractor. Stage 3 is run with a shared extraction profile across batches, correcting trace curvature, flagging DQ pixels, rejecting background outliers, estimating column-wise residual background and optimally extracting a half-width of 6 pixels using the median spatial profile. The gain reference is sliced to the exact subarray. Workloads use one or two CPU workers for the same background-fitting algorithm; no altered scientific parameter is introduced on retry. Time stamps, native wavelength coordinates, optimal spectra and masks are retained. Neither pipeline is asserted to be the unique optimal reduction; their relative results and residual scatter are reported rather than combined. In particular, our Eureka! configuration differs from the optimized 2023 reduction of \citet{felix2025}, which used a smoothed bias correction, different jump and background clipping thresholds, and smaller detector-specific apertures. We do not infer that the differing scatter is caused by a single one of these choices, nor claim to reproduce their pipeline settings.
+
+\paragraph{Archive control.} We also fit the four publicly calibrated \texttt{x1dints} products, selecting wavelength pixels finite and positive throughout and without the \texttt{DO\_NOT\_USE} flag. For independent spectra the corresponding positive finite criterion is applied, masking Eureka! optmask values. We require at least six valid native columns per 0.05~\micron{} bin (all final strict-column selections meet this requirement). We inspect the white-light residuals around the nine processing-block boundaries, including the original segment boundary after integration 903. A local difference of 20-integration residual means is a descriptive check for possible discontinuities, not a test assuming white noise or proof of continuity. The nominal and alternate baseline fits test the effect of an original segment offset; a further stress test allows offsets at all artificial block boundaries.\footnote{All three pipelines are compared with the same downstream transit model. Independent reduction does not imply independent transit inference.}
+
+\section{Simultaneous fitting and covariance}
+For each detector and reduction, each native pixel is normalized by its median outside both transits as determined from an initial literature-informed geometry, and the normalized pixels are averaged with equal weights. We model two additive occultations of a quadratically limb-darkened stellar disk using \texttt{batman} \citep{kreidberg2015},
+\begin{equation}
+ f(t)=\left[F_c(t;\theta_c,u_1,u_2)+F_d(t;\theta_d,u_1,u_2)-1\right]B(t),
+\end{equation}
+where $B$ is a polynomial baseline in elapsed hours. The model assumes no overlap of occulting silhouettes; arbitrary mutual nodal angles and mutual occultations are not constrained here. Periods are fixed at 5.66057 and 11.3819~d, with circular orbits. Separate detector fits permit transit times, scaled semimajor axes, inclinations, radius ratios and limb darkening to vary. Gaussian regularization means and standard deviations are $a_c/R_\star=26.0\pm1.0$, $a_d/R_\star=42.73\pm0.60$, $i_c=89.35\pm0.30^\circ$, $i_d=89.83\pm0.16^\circ$, $u_1=0.10\pm0.15$ and $u_2=0.13\pm0.15$. These are working penalties, not measured independent priors. We trim the initial 10 minutes, iteratively reject residuals exceeding five robust standard deviations, and fit the nonlinear transit geometry by penalized least squares with the baseline coefficients solved conditionally. The assumed white-fit residual scale is 200~\ppm{}; the actual scatter is reported below.
+
+We bin wavelengths into 16 channels over 2.90--3.70~\micron{} and 26 channels over 3.85--5.15~\micron{}, each 0.05~\micron{} wide. In every bin the two squared radius ratios $D_c$ and $D_d$ and the baseline are fitted simultaneously by nonlinear least squares, holding the remaining parameters at the detector's white fit. No individual transit is subtracted prior to fitting the other. We test a linear baseline (nominal), a linear baseline with a native segment jump, and a quadratic baseline with a segment jump and a longer uncertainty block length.
+
+We compute formal white-residual depth covariance from the least-squares Jacobian and 2000 wild bootstrap perturbations, assigning a shared Rademacher sign to each consecutive 20-integration block across both planets and all wavelengths within a detector (50 integrations in the quadratic sensitivity variant). The local linearized bootstrap is centred at the nonlinear fitted solution; it does not perform 2000 independent nonlinear posterior fits. The augmented covariance is
+\begin{equation}
+ C=C_{\mathrm{boot}}+\operatorname{diag}\left[\max(0,\sigma_{\mathrm{white}}^2-\operatorname{diag}C_{\mathrm{boot}})+(25~\ppm)^2\right].
+\end{equation}
+The 25~\ppm{} allowance is assumed, not derived from calibration telemetry. Separately, the same bootstrap signs perturb the white-light fit; the white Jacobian and derivatives of the spectroscopic model propagate the effects of transit geometry and limb-darkening uncertainty into channel depths, with Gaussian perturbation of the six regularization means. This local linearization is an uncertainty sensitivity test, not a fully marginalized posterior. We use the fixed-geometry covariance consistently for comparisons and show the geometry-expanded contrasts separately. Cross-detector correlation is not estimated (block-diagonal approximation); same-detector cross-planet covariance is retained. Because the reductions use the same photons, averaging their depth estimates as independent samples would be inappropriate.
+
+\section{Validation results}
+\subsection{Residuals and cross-planet correlation}
+\begin{table}[ht]
+\centering\caption{Quality diagnostics for the primary linear-baseline fits. RMS and median d error in ppm. $\rho_f$ is the median formal same-channel c/d correlation; $\rho_b$ includes bootstrap covariance and the diagonal augmentation. Retained integration counts are after clipping.}\label{tab:qc}
+\small\begin{tabular}{llrrrrrr}\toprule
+Reduction & Detector & $N$ & bins & RMS & $\rho_f$ & $\rho_b$ & d error\\\midrule
+\input{tables/qc.tex}
+\end{tabular}
+\end{table}
+\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/full_residuals.pdf}\caption{White-light residuals for the three reductions. Vertical markers show the artificial reduction-block boundaries (dotted) and the original segment boundary (solid). Higher scatter or structure does not establish instrument or atmospheric origin.}\label{fig:res}\end{figure}
+\input{tables/qc_text.tex}
+The overlap of the two transits produces strong estimator anti-correlation. This is not evidence of physically anti-correlated atmospheres; a coupled planetary interpretation must retain the full same-detector covariance (Fig.~\ref{fig:cov}). The alternative quadratic/segment baseline changes the correlation and, consequently, the precision of the fitted contrasts.
+\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/full_covariance.pdf}\caption{Joint covariance represented as correlation for the nominal fits. Channel order: c NRS1, c NRS2, d NRS1, d NRS2. Zero cross-detector blocks are imposed, not measured.}\label{fig:cov}\end{figure}
+
+\subsection{Band contrasts and reproducibility across reductions}
+A contrast is defined as the difference between the mean depth in a diagnostic interval and a reference interval, with uncertainty $\sqrt{\mathbf v^T C\mathbf v}$ where the positive and negative weights each sum in magnitude to unity. We use 3.30--3.45 versus 3.05--3.20~\micron{}, 4.30--4.45 versus 4.00--4.15~\micron{}, and 4.50--4.70 versus 4.95--5.10~\micron{}. These intervals are motivated by methane, CO$_2$, and possible CO/CS$_2$ structure, respectively, but are not unique molecular templates. The published 2023 spectrum \citep{holmberg2024,holmberg2026} is rebinned on the same edges using inverse-variance weights, with a 25~\ppm{} channel floor and diagonal covariance because its full covariance is not available. The original 2023 archive time series is separately fitted as a control; it is not a third independent observation. Its 3.3, 4.3 and 4.6~\micron{} contrasts are $103\pm27$, $63\pm35$ and $53\pm46$~\ppm{}, respectively, consistent with the published values in Table~\ref{tab:bands}.
+\begin{table}[ht]\centering\caption{Band contrasts (ppm), not detection significances. The primary 2024 fits use the same nominal linear baseline, fixed-geometry covariance and 25~ppm allowance. Different reductions of the same 2024 photons are not independent.}\label{tab:bands}
+\small\begin{tabular}{llrrr}\toprule Reduction & Planet & 3.3~\micron & 4.3~\micron & 4.6~\micron\\\midrule
+\input{tables/bands.tex}
+\end{tabular}\end{table}
+\begin{figure}[ht]\centering\includegraphics[width=\linewidth]{figures/full_spectra.pdf}\caption{Absolute transit depths from three reductions of the same 2024 observation, plus the published 2023 spectrum of d (horizontal offsets only for readability). The marginal errors are correlated. Colour bands denote the diagnostic intervals and the 4.40--4.95~\micron{} prediction window.}\label{fig:fullspec}\end{figure}
+\input{tables/band_text.tex}
+Using matched wild-bootstrap signs to estimate paired differences from the archive fit (and a separate 25~\ppm{} diagonal allowance), the d contrast differences at 3.3~\micron{} are $-6\pm24$ and $-23\pm26$~\ppm{} for exoTEDRF and Eureka!, respectively; at 4.6~\micron{} they are $-6\pm33$ and $37\pm36$~\ppm{}. This is a comparative same-photon diagnostic, not a combination of independent measurements.
+\input{tables/block_text.tex}
+\begin{table}[ht]\centering\caption{Geometry-expanded band contrasts of d (ppm). $j=0$: nominal baseline; $j=1$: native segment jump. These are linearized uncertainty sensitivity tests, not fully sampled posteriors.}\label{tab:geometry}
+\small\begin{tabular}{llrrr}\toprule Reduction & $j$ & 3.3~\micron & 4.3~\micron & 4.6~\micron\\\midrule
+\input{tables/geometry.tex}
+\end{tabular}\end{table}
+
+\section{Out-of-epoch chemical identifiability}
+\subsection{Restricted forward models and training}
+We test whether the 2024 data distinguish fixed CO and CS$_2$ templates whose amplitudes were selected on the 2023 spectrum. This is not a Bayesian retrieval. A hydrostatic, isothermal atmosphere in 40 pressure layers from 1 to $10^{-8}$~bar includes molecular absorption, Rayleigh scattering, H$_2$ collision-induced absorption and an opaque grey cloud deck. We use $M_p=4.78M_\oplus$, $R_0=2.133R_\oplus$, $R_\star=0.378R_\odot$ and He/H$_2=0.17$ for the remainder. The scale height is $H=k_B T/(\mu m_u g)$ with constant gravity; slant optical depth is approximated using a thin-atmosphere chord and occulting areas integrated over height. A top-hat channel average approximates the response; detailed instrument line-spread convolution is not used. Core opacity inputs are from Exo-Transmit \citep{kempton2017}. CS$_2$ uses a room-temperature laboratory IR cross-section and an alternate NASA Ames profile \citep{huang2024} (data DOI \href{https://doi.org/10.48667/8h4w-8p21}{10.48667/8h4w-8p21}); their pressure--temperature dependence is not modeled. Cache provenance is supplied and these limitations preclude robust abundance inference.
+
+Two deliberately contrasting fixed backgrounds are used: warm (370~K, H$_2$O mixing ratio 0.10) and cool (300~K, H$_2$O mixing ratio 0.001). Methane, carbon dioxide, cloud pressure and additive instrument offsets are optimized on published HST, NIRISS and 2023 NIRSpec data outside 4.40--4.95~\micron{}; MIRI and all 2024 target-window data are excluded from training. These backgrounds are sensitivity cases, not self-consistent photochemical, equilibrium or interior models. The extra gas's logarithmic volume mixing ratio is selected on the 2023 target-window data alone, within $[-9,-1]$ for CO and $[-9,-2]$ for CS$_2$. All other tested trace gases are held at $10^{-9}$. The two model families are not exhaustive and mixtures are not fit.
+
+For a data vector $\mathbf y$, model $\mathbf m$, selection matrices $S_D,S_O$ for target and out-of-window channels, detector-offset design matrix $X$ and covariance $C$, the offset-corrected prediction operator is
+\begin{align}
+ Q&=S_D-X_D(X_O^TC_{OO}^{-1}X_O)^{-1}X_O^TC_{OO}^{-1}S_O,\\
+ \chi^2(\mathbf m)&=[Q(\mathbf y-\mathbf m)]^T(QCQ^T)^{-1}[Q(\mathbf y-\mathbf m)],\\
+ \Delta\chi_g^2&=\chi^2(\mathbf m_{\rm base})-\chi^2(\mathbf m_g).
+\end{align}
+The target window covers 11 channels. The additional gas amplitude is frozen for the entire 2024 test. Positive $\Delta\chi^2$ means improved conditional prediction, not a detection significance or Bayes factor. The training/evaluation split is independent in observing epoch, but the sensitivity cases were selected retrospectively; this was not a preregistered blind analysis.
+\begin{table}[ht]\centering\caption{Fixed-template improvements $\Delta\chi^2$ for d, 2024 4.40--4.95~\micron{}; values shown for the two independently trained CS$_2$ opacity scenarios. The same photons are used across reductions.}\label{tab:chem}
+\begin{tabular}{llrrrr}\toprule
+& & \multicolumn{2}{c}{Laboratory CS$_2$} & \multicolumn{2}{c}{Ames CS$_2$}\\
+Reduction & Background & CO & CS$_2$ & CO & CS$_2$\\\midrule
+\input{tables/chem.tex}
+\end{tabular}\end{table}
+\input{tables/chem_text.tex}
+An exhaustive fixed-grid leave-one/two-channel-out test further confirms the background dependence (Appendix~\ref{app:checks}); it does not constitute a change of spectral bin boundaries or an atmospheric retrieval.
+
+
+\section{Discussion and limitations}
+The recurring 3.3~\micron{} shape provides a repeatability test of previously reported methane-associated absorption. The 2024 observation also yields a simultaneously extracted spectrum of c; its absolute depths and band differences are subject to strong cross-planet covariance, stellar effects, and reduction-dependent noise. These spectra should be treated as a comparative dataset rather than independent atmosphere detections. A meaningful negative result is the failure of the second epoch and independent reductions to uniquely identify a 4.6~\micron{} absorber or constrain the physical interior by CO and H$_2$O alone.
+
+For astrobiology, neither a preference for a sulfur-bearing template nor lack of a particular absorptive feature supports a biological interpretation. \citet{paraskevaidou2026}, in a conference abstract, report difficulty enhancing CS$_2$ beyond approximately $10^{-7}$ near 1~mbar in their photochemical models; this conditional result is not a universal abiotic upper bound. Multiple atmospheric and interior configurations can overlap spectroscopically. A future joint NIRSpec--MIRI analysis should evaluate independent photochemical predictions and ask what observations and precision could exclude specified plausible abiotic scenarios rather than indiscriminately expanding molecular lists.
+
+Several limitations constrain the current conclusions. Both pipelines share the JWST calibration reference context and use the same photons; the extraction-specific scatter and possible block boundary discontinuities cannot be eliminated simply by reporting agreement. Our fitting does not jointly marginalize all stellar, orbital, instrumental and atmospheric parameters, nor include a physical stellar heterogeneity model. The finite bootstrap blocks and diagonal augmentation approximate noise covariance; they do not capture all nonstationarity or cross-detector systematics. The published 2023 covariance is unknown. Molecular templates rely on simplified atmospheric backgrounds and incomplete pressure-temperature opacity information; $\Delta\chi^2$ is particularly sensitive to model choice. We make no claim of an abundance measurement, detection of minor molecules, biosignature, or a specific ocean/interior. A specialist should independently inspect the code and residuals and evaluate a physical retrieval before stronger inference. The literature checked through 26 December 2026 did not identify a published spectrum explicitly attributed to observation 16; absence of a located paper is not proof of priority, and an updated bibliographic check is advisable immediately before deposition.
+
+\section{Conclusions}
+\input{tables/conclusion.tex}
+
+\section*{Data and code availability}
+The original and calibrated visits are publicly accessible through \href{https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html}{MAST} (GO 4098 observation 16; \href{https://www.stsci.edu/jwst-program-info/visits/?program=4098}{STScI visit status}). The comparison spectrum is distributed with \citet{holmberg2026} at \href{https://osf.io/2czbh/}{OSF}. The associated reproducibility package contains the original and calibration manifests, reduction configurations and logs, four full extracted spectra, fitting scripts, derived 42-channel spectra, full joint covariance and bootstrap samples, quality diagnostics and template-evaluation results. Multi-gigabyte primary raw and calibration files are retrieved from their official archives, not redistributed. Third-party opacity inputs retain their original attribution and terms. A public repository identifier may be assigned on deposition.
+
+\section*{Acknowledgments and disclosure}
+This work uses observations made with the NASA/ESA/CSA James Webb Space Telescope, retrieved from the Mikulski Archive for Space Telescopes, program GO 4098. We acknowledge the original program investigators, the archive and calibration teams, and the developers of exoTEDRF, Eureka! and batman. Generative AI (OpenAI ChatGPT) assisted with manuscript drafting, code development and computational analysis. This manuscript has not undergone external peer review.
+\clearpage
+\appendix
+\section{Additional pre-deposit checks}\label{app:checks}
+\subsection{Reference-stack contact check}
+From the archived, exact BJD$_{\rm TDB}$ midpoints and the saved circular-orbit broadband fit, we compute first and fourth contact times by solving the projected separation $z(t)=1+R_p/R_\star$. Across both detectors, the archive and independent reductions, and available baseline variants, all 880 selected midpoints (first 700 and last 180) are outside both modeled transits. The latest selected pre-transit midpoint precedes first contact by at least 22.17~min; the earliest selected post-transit midpoint follows fourth contact by at least 8.96~min across these fits. These margins exceed the integration cadence. None of the 2,000 local linearized geometry draws for each of the 44 method/detector/variant/planet combinations intersects the selected midpoints. Draws share data and are model-conditioned, not independent observations or a full orbital posterior. This verifies the stated reference mask but not the absence of other systematic effects. Figure~\ref{fig:contacts} depicts the nominal fitted contacts and block boundaries.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/contact_mask.pdf}
+\caption{Archive, exoTEDRF and Eureka! broadband series (fit-accepted points only; excluded counts are indicated in the panel titles). Green shading identifies the first 700 and last 180 integrations used as the exoTEDRF reference selection; orange/blue dashed lines mark first/fourth contacts of c/d, respectively. Grey dotted lines are processing-block boundaries. Black curves show the nominal joint broadband fits. Times are hours relative to each detector's first midpoint.}
+\label{fig:contacts}
+\end{figure}
+\subsection{Influence of individual 4.40--4.95~\texorpdfstring{\micron{}}{um} channels}
+Following the binning sensitivity highlighted by \citet{felix2025}, we omit each possible combination of one or two of the eleven target-window channels. The 2023-trained atmosphere and gas templates remain frozen; we recompute the selection and the covariance-weighted score with the retained channels. Across three 2024 reductions and both CS$_2$ opacity choices, the warm case always favors CS$_2$ over CO but the differential improvement can decrease to 0.23. For the cool case, dropping one or two channels can reverse the nominal CO preference. Table~\ref{tab:influence} lists the full ranges of $\Delta\chi^2_{\rm CS_2}-\Delta\chi^2_{\rm CO}$. These are descriptive influence tests, not model evidence, detection significance, or an independent data set. They do not sample shifted bin edges. The paper's central non-identification conclusion is unchanged.
+\begin{table}[ht]
+\centering
+\caption{Range across reduction and opacity choices, for all omissions of the indicated size. Positive values favor CS$_2$.}
+\label{tab:influence}
+\begin{tabular}{lrr}
+\toprule
+Channels omitted & Warm & Cool\\
+\midrule
+0 & $[4.36,5.26]$ & $[-2.62,-0.60]$\\
+1 & $[0.97,5.95]$ & $[-3.85,0.92]$\\
+2 & $[0.23,5.98]$ & $[-4.53,1.78]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Scripts and tabulated results for both additional diagnostics accompany the source; they operate on the existing reproducibility package.
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

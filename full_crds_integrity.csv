@@ -1,0 +1,32 @@
+file,bytes,sha1,status,url
+jwst_nirspec_camera_0010.asdf,7030,2b252584c333a85f8677d0bcb0169a1264b79faa,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_camera_0010.asdf
+jwst_nirspec_collimator_0010.asdf,7081,11b15dcda73fd36e6b7e186412755907ee83e4d6,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_collimator_0010.asdf
+jwst_nirspec_dark_0457.fits,630492480,fc6b78779da9ca72f25e2e507676cd1bcc46c5ce,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_dark_0457.fits
+jwst_nirspec_dark_0470.fits,630492480,dba21db420e326090c0485d4cce71426a7044496,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_dark_0470.fits
+jwst_nirspec_dflat_0001.fits,688881600,a1c8953bb591e6525f122803524dcc21894403c9,not requested: both reductions skip flat-field,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_dflat_0001.fits
+jwst_nirspec_dflat_0002.fits,688881600,4e5f11c034eb6d084fc21b70bec8fea993930c1e,not requested: both reductions skip flat-field,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_dflat_0002.fits
+jwst_nirspec_disperser_0083.asdf,2567,9e5dc3e86ac9ffb48d1dc4191804ec42caddf4eb,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_disperser_0083.asdf
+jwst_nirspec_fflat_0159.fits,241920,0d4cdd2ce7f76a66ee3ee1a9d83fa6c861c3f148,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_fflat_0159.fits
+jwst_nirspec_fore_0065.asdf,17307,be27a1fb9ffb348a84c6879594d7fa9609837d40,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_fore_0065.asdf
+jwst_nirspec_fpa_0011.asdf,5337,dd8fb6d441215e9fe744e0a35a5d8ebdca9201bd,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_fpa_0011.asdf
+jwst_nirspec_gain_0025.fits,2108160,e7449f69259945032857c017222cf91d06b42d0a,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_gain_0025.fits
+jwst_nirspec_gain_0027.fits,2108160,863dd3852843325d359f6e3ac8cbaf10cd196043,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_gain_0027.fits
+jwst_nirspec_linearity_0023.fits,14932800,8895a67dea630b769aa000ac728304a287e4ab0e,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_linearity_0023.fits
+jwst_nirspec_linearity_0024.fits,14932800,572fb031c371d00a96415d9270d0e6f3316108ba,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_linearity_0024.fits
+jwst_nirspec_mask_0092.fits,16793280,411ccfed4046972359276c13171c30d8bdff4cbe,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_mask_0092.fits
+jwst_nirspec_mask_0097.fits,16793280,3a3ffd582ccdbf958c41332d160c8d86f5033800,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_mask_0097.fits
+jwst_nirspec_msa_0011.asdf,4999899,fe91fa970eb6afd842dfef8e83a80c1817cb8e8f,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_msa_0011.asdf
+jwst_nirspec_ote_0013.asdf,7614,bc0950ffb2bf6e47327fa8d874860729801dc03d,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_ote_0013.asdf
+jwst_nirspec_pars-detector1pipeline_0006.asdf,2025,2fd3f00eda07771eeabe889d06dff81f47feb11f,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_pars-detector1pipeline_0006.asdf
+jwst_nirspec_pars-jumpstep_0004.asdf,1897,165a39c0771b6e5232f4204810130ce242372ab7,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_pars-jumpstep_0004.asdf
+jwst_nirspec_pars-spec2pipeline_0024.asdf,2537,b1df9160ea3a25ef657951e65b351a9bca837efa,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_pars-spec2pipeline_0024.asdf
+jwst_nirspec_photom_0014.fits,95040,cd0cb6378d257ca874d83b9ea2aa4815d3d97092,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_photom_0014.fits
+jwst_nirspec_readnoise_0043.fits,4210560,cc7f1e41f0a7f806041464d154e12454d4f124a3,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_readnoise_0043.fits
+jwst_nirspec_readnoise_0048.fits,4210560,0a2ea697f9b5e5460a2fcc44ffd6ece23d8f8369,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_readnoise_0048.fits
+jwst_nirspec_saturation_0028.fits,6413760,0dba4286909a8cc661a932fd46a619af880f1b86,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_saturation_0028.fits
+jwst_nirspec_saturation_0029.fits,6413760,b59a53056a28db9da0bf47ea47f1c089966046b0,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_saturation_0029.fits
+jwst_nirspec_sflat_0145.fits,72336960,8159b58d7b69c43338d08933a87b87df126c6527,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_sflat_0145.fits
+jwst_nirspec_sflat_0157.fits,72336960,90b2617966fe0f9136a927d8ce14816bcc04aa99,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_sflat_0157.fits
+jwst_nirspec_superbias_0474.fits,815040,7b4b4aaa38d039ded5c81180b1559cddf03ccc0e,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_superbias_0474.fits
+jwst_nirspec_superbias_0479.fits,815040,5620de45f1e8ad280dcd5d52963d6f5980ef8a8d,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_superbias_0479.fits
+jwst_nirspec_wavelengthrange_0008.asdf,2957,cf5031bded685b330bb9bea9ffb202231cab08f7,verified,https://jwst-crds.stsci.edu/unchecked_get/references/jwst/jwst_nirspec_wavelengthrange_0008.asdf

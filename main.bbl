@@ -1,0 +1,157 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bell et~al.(2022)Bell, Ahrer, Brande, et~al.]{bell2022}
+Taylor~J. Bell, Eva-Maria Ahrer, Jonathan Brande, et~al.
+\newblock Eureka!: An end-to-end pipeline for jwst time-series observations.
+\newblock \emph{Journal of Open Source Software}, 7\penalty0 (79):\penalty0
+  4503, 2022.
+\newblock \doi{10.21105/joss.04503}.
+
+\bibitem[Benneke et~al.(2024)]{benneke2024}
+B.~Benneke et~al.
+\newblock {JWST Reveals CH$_4$, CO$_2$, and H$_2$O in a Metal-rich Miscible
+  Atmosphere on a Two-Earth-Radius Exoplanet}.
+\newblock arXiv:2403.03325, 2024.
+\newblock URL \url{https://arxiv.org/abs/2403.03325}.
+
+\bibitem[Binet et~al.(2026)Binet, Madhusudhan, Holmberg, and Sarkar]{binet2026}
+Martin Binet, Nikku Madhusudhan, Måns Holmberg, and Subhajit Sarkar.
+\newblock A homogeneous survey of jwst-miri transmission spectra of 10
+  exoplanets.
+\newblock \emph{The Astrophysical Journal Letters}, 1008:\penalty0 L42, 2026.
+\newblock \doi{10.3847/2041-8213/ae8c2d}.
+
+\bibitem[Constantinou et~al.(2026)]{constantinou2026}
+S.~Constantinou et~al.
+\newblock {The atmospheric composition of TOI-270 d}.
+\newblock \emph{Astronomy \& Astrophysics}, 705:\penalty0 A25, 2026.
+\newblock URL \url{https://arxiv.org/abs/2511.13830}.
+
+\bibitem[Coulombe et~al.(2025)]{coulombe2025}
+L.-P. Coulombe et~al.
+\newblock {Possible Evidence for the Presence of Volatiles on the Warm
+  Super-Earth TOI-270 b}.
+\newblock \emph{The Astronomical Journal}, 170:\penalty0 226, 2025.
+\newblock \doi{10.3847/1538-3881/adfc6a}.
+
+\bibitem[Deb et~al.(2026)Deb, Sharma, Kopparapu, and Medhi]{deb2026}
+Sushmita Deb, Kaushal Sharma, Ravi~Kumar Kopparapu, and Biman~Jyoti Medhi.
+\newblock Structural composition and atmospheric analysis of two planetary
+  systems: Toi-270 and toi-776.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  553\penalty0 (3):\penalty0 stag2095, 2026.
+\newblock \doi{10.1093/mnras/stag2095}.
+
+\bibitem[Edwards et~al.(2023)Edwards, Changeat, Tsiaras, et~al.]{edwards2023}
+Billy Edwards, Quentin Changeat, Angelos Tsiaras, et~al.
+\newblock Exploring the ability of hubble space telescope wfc3 g141 to uncover
+  trends in populations of exoplanet atmospheres through a homogeneous
+  transmission survey of 70 gaseous planets.
+\newblock \emph{The Astrophysical Journal Supplement Series}, 269:\penalty0 31,
+  2023.
+\newblock \doi{10.3847/1538-4365/ac9f1a}.
+
+\bibitem[Felix et~al.(2025)Felix, Kitzmann, Demory, and Mordasini]{felix2025}
+L.~Felix, D.~Kitzmann, B.-O. Demory, and C.~Mordasini.
+\newblock {Competing chemical signatures in the atmosphere of TOI-270 d:
+  Inference of sulfur and carbon chemistry}.
+\newblock \emph{Astronomy \& Astrophysics}, 701:\penalty0 A296, 2025.
+\newblock \doi{10.1051/0004-6361/202555194}.
+\newblock URL \url{https://arxiv.org/abs/2504.13039}.
+
+\bibitem[G{"u}nther et~al.(2019)]{gunther2019}
+M.~N. G{"u}nther et~al.
+\newblock {A super-Earth and two sub-Neptunes transiting the nearby and quiet M
+  dwarf TOI-270}.
+\newblock \emph{Nature Astronomy}, 3:\penalty0 1099--1108, 2019.
+\newblock \doi{10.1038/s41550-019-0845-5}.
+
+\bibitem[Holmberg and Madhusudhan(2024)]{holmberg2024}
+M.~Holmberg and N.~Madhusudhan.
+\newblock {Possible Hycean conditions in the sub-Neptune TOI-270 d}.
+\newblock \emph{Astronomy \& Astrophysics}, 683:\penalty0 L2, 2024.
+\newblock URL \url{https://arxiv.org/abs/2403.03244}.
+
+\bibitem[Holmberg et~al.(2026)]{holmberg2026}
+M.~Holmberg et~al.
+\newblock {The mid-infrared transmission spectrum of the temperate sub-Neptune
+  TOI-270 d}.
+\newblock \emph{The Astrophysical Journal Letters}, 1005:\penalty0 L53, 2026.
+\newblock \doi{10.3847/2041-8213/ae6640}.
+
+\bibitem[Huang et~al.(2024)Huang, Gordon, Tashkun, Schwenke, and
+  Lee]{huang2024}
+X.~Huang, I.~E. Gordon, S.~A. Tashkun, D.~W. Schwenke, and T.~J. Lee.
+\newblock {Accurate Infrared Line Lists for 20 Isotopologues of CS$_2$ at Room
+  Temperature}.
+\newblock \emph{The Astrophysical Journal Supplement Series}, 272:\penalty0 17,
+  2024.
+\newblock \doi{10.3847/1538-4365/ad3809}.
+
+\bibitem[Kempton et~al.(2017)]{kempton2017}
+E.~M.-R. Kempton et~al.
+\newblock {Exo-Transmit: An Open-source Code for Calculating Transmission
+  Spectra for Exoplanet Atmospheres of Varied Composition}.
+\newblock \emph{Publications of the Astronomical Society of the Pacific},
+  129:\penalty0 044402, 2017.
+\newblock \doi{10.1088/1538-3873/aa61ef}.
+
+\bibitem[Kreidberg(2015)]{kreidberg2015}
+L.~Kreidberg.
+\newblock {batman: BAsic Transit Model cAlculatioN in Python}.
+\newblock \emph{Publications of the Astronomical Society of the Pacific},
+  127:\penalty0 1161--1165, 2015.
+\newblock \doi{10.1086/683602}.
+
+\bibitem[Mikal-Evans et~al.(2023)]{mikal2023}
+T.~Mikal-Evans et~al.
+\newblock {Hubble Space Telescope Transmission Spectroscopy for the Temperate
+  Sub-Neptune TOI-270 d: A Possible Hydrogen-rich Atmosphere Containing Water
+  Vapor}.
+\newblock \emph{The Astronomical Journal}, 165:\penalty0 84, 2023.
+\newblock \doi{10.3847/1538-3881/aca90b}.
+
+\bibitem[Nixon et~al.(2025)]{nixon2025}
+M.~C. Nixon et~al.
+\newblock {Magma Ocean Interactions Can Explain JWST Observations of the
+  Sub-Neptune TOI-270 d}.
+\newblock \emph{The Astrophysical Journal}, 995:\penalty0 95, 2025.
+\newblock \doi{10.3847/1538-4357/ae17c8}.
+
+\bibitem[Paraskevaidou and Lavvas(2026)]{paraskevaidou2026}
+Sofia Paraskevaidou and Panayotis Lavvas.
+\newblock {Investigating the atmospheric composition of the TOI-270 system:
+  Haze and cloud formation}.
+\newblock Europlanet Science Congress, abstract EPSC2026-589, 2026.
+\newblock URL
+  \url{https://meetingorganizer.copernicus.org/EPSC2026/EPSC2026-589.html}.
+
+\bibitem[Radica(2024)]{radica2024}
+Michael Radica.
+\newblock exotedrf: An exoplanet transit and eclipse data reduction framework.
+\newblock \emph{Journal of Open Source Software}, 9\penalty0 (100):\penalty0
+  6898, 2024.
+\newblock \doi{10.21105/joss.06898}.
+
+\bibitem[Rigby and Madhusudhan(2026)]{rigby2025}
+F.~E. Rigby and N.~Madhusudhan.
+\newblock {The surface and interior conditions of temperate sub-Neptune TOI-270
+  d}.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society}, 545, 2026.
+\newblock \doi{10.1093/mnras/staf1969}.
+\newblock URL \url{https://arxiv.org/abs/2511.16722}.
+
+\bibitem[Yang and Hu(2024)]{yang2024}
+J.~Yang and R.~Hu.
+\newblock {Chemical Mapping of Temperate Sub-Neptune Atmospheres: Constraining
+  the Deep Interior H$_2$O/H$_2$ Ratio from the Atmospheric CO$_2$/CH$_4$
+  Ratio}.
+\newblock \emph{The Astrophysical Journal Letters}, 971:\penalty0 L48, 2024.
+\newblock \doi{10.3847/2041-8213/ad6b25}.
+
+\end{thebibliography}
